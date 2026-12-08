@@ -1,0 +1,33 @@
+name: Build O2 iPhone Extractor
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Publish Windows x64 app
+        run: dotnet publish "O2_iPhone_Extractor.csproj" -c Release -r win-x64 --self-contained true -p:PublishSingleFile=false -o "${{ github.workspace }}/publish"
+
+      - name: Archive published app
+        run: Compress-Archive -Path "${{ github.workspace }}/publish/*" -DestinationPath "${{ github.workspace }}/O2-iPhone-Extractor-win-x64.zip"
+        shell: pwsh
+
+      - name: Upload Windows build
+        uses: actions/upload-artifact@v4
+        with:
+          name: O2-iPhone-Extractor-win-x64
+          path: O2-iPhone-Extractor-win-x64.zip
+          if-no-files-found: error
+          retention-days: 14
