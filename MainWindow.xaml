@@ -1,0 +1,221 @@
+<Window x:Class="O2_iPhone_Extractor.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:shell="clr-namespace:System.Windows.Shell;assembly=PresentationFramework"
+        Title="O2 iPhone Extractor v7.4" Icon="Assets/app.ico"
+        Width="1120" Height="700" MinWidth="920" MinHeight="600"
+        WindowStartupLocation="CenterScreen" WindowStyle="None"
+        ResizeMode="CanResize" Background="#031326" Foreground="#F4F8FF"
+        UseLayoutRounding="True" SnapsToDevicePixels="True">
+    <shell:WindowChrome.WindowChrome>
+        <shell:WindowChrome CaptionHeight="34" ResizeBorderThickness="6"
+                            GlassFrameThickness="0" UseAeroCaptionButtons="False"/>
+    </shell:WindowChrome.WindowChrome>
+
+    <Window.Resources>
+        <LinearGradientBrush x:Key="AppBackground" StartPoint="0,0" EndPoint="0,1">
+            <GradientStop Color="#061A31" Offset="0"/><GradientStop Color="#020B18" Offset="1"/>
+        </LinearGradientBrush>
+        <LinearGradientBrush x:Key="PanelBrush" StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#102C4B" Offset="0"/><GradientStop Color="#06182D" Offset="1"/>
+        </LinearGradientBrush>
+        <LinearGradientBrush x:Key="BlueButton" StartPoint="0,0" EndPoint="0,1">
+            <GradientStop Color="#147FCB" Offset="0"/><GradientStop Color="#07508F" Offset="1"/>
+        </LinearGradientBrush>
+        <LinearGradientBrush x:Key="GreenButton" StartPoint="0,0" EndPoint="0,1">
+            <GradientStop Color="#0CCB69" Offset="0"/><GradientStop Color="#078342" Offset="1"/>
+        </LinearGradientBrush>
+        <Style TargetType="TextBlock">
+            <Setter Property="Foreground" Value="#F2F7FF"/>
+            <Setter Property="FontFamily" Value="Segoe UI"/>
+            <Setter Property="TextOptions.TextFormattingMode" Value="Display"/>
+        </Style>
+        <Style TargetType="Button">
+            <Setter Property="Foreground" Value="White"/><Setter Property="Background" Value="{StaticResource BlueButton}"/>
+            <Setter Property="BorderBrush" Value="#38A8F4"/><Setter Property="BorderThickness" Value="1.2"/>
+            <Setter Property="Padding" Value="8,4"/><Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontWeight" Value="SemiBold"/><Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Template">
+                <Setter.Value><ControlTemplate TargetType="Button">
+                    <Border x:Name="bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="9" Padding="{TemplateBinding Padding}">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" RecognizesAccessKey="True"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="bd" Property="BorderBrush" Value="#9BEAFF"/><Setter TargetName="bd" Property="Effect"><Setter.Value><DropShadowEffect Color="#16BFFF" BlurRadius="12" ShadowDepth="0"/></Setter.Value></Setter></Trigger>
+                        <Trigger Property="IsPressed" Value="True"><Setter TargetName="bd" Property="Opacity" Value="0.78"/></Trigger>
+                        <Trigger Property="IsEnabled" Value="False"><Setter TargetName="bd" Property="Opacity" Value="0.42"/></Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate></Setter.Value>
+            </Setter>
+        </Style>
+        <Style TargetType="CheckBox">
+            <Setter Property="Foreground" Value="#EAF5FF"/><Setter Property="FontSize" Value="12"/>
+            <Setter Property="Margin" Value="3,1,5,1"/><Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+        <Style TargetType="ComboBox">
+            <Setter Property="Height" Value="31"/><Setter Property="FontSize" Value="12"/>
+            <Setter Property="Foreground" Value="#10243A"/><Setter Property="Background" Value="#E8F2FC"/>
+            <Setter Property="Padding" Value="8,4"/>
+        </Style>
+        <Style TargetType="DataGrid">
+            <Setter Property="Background" Value="#061629"/><Setter Property="Foreground" Value="#F2F7FF"/>
+            <Setter Property="BorderBrush" Value="#55B8F8"/><Setter Property="BorderThickness" Value="1.5"/>
+            <Setter Property="RowBackground" Value="#06182B"/><Setter Property="AlternatingRowBackground" Value="#0A2440"/>
+            <Setter Property="GridLinesVisibility" Value="Horizontal"/><Setter Property="HorizontalGridLinesBrush" Value="#2D6593"/>
+            <Setter Property="HeadersVisibility" Value="Column"/><Setter Property="FontSize" Value="12"/>
+            <Setter Property="RowHeight" Value="24"/><Setter Property="CanUserResizeRows" Value="False"/>
+            <Setter Property="CanUserAddRows" Value="False"/><Setter Property="IsReadOnly" Value="True"/>
+            <Setter Property="SelectionMode" Value="Single"/><Setter Property="SelectionUnit" Value="FullRow"/>
+        </Style>
+        <Style TargetType="DataGridColumnHeader">
+            <Setter Property="Background" Value="#DCEBFA"/><Setter Property="Foreground" Value="#10243A"/>
+            <Setter Property="FontWeight" Value="Bold"/><Setter Property="FontSize" Value="12"/>
+            <Setter Property="Padding" Value="7,4"/><Setter Property="BorderBrush" Value="#5D9ACB"/>
+        </Style>
+        <Style TargetType="TabItem">
+            <Setter Property="Foreground" Value="#F3F8FF"/><Setter Property="Background" Value="#123B64"/>
+            <Setter Property="Padding" Value="10,5"/><Setter Property="FontSize" Value="12"/><Setter Property="FontWeight" Value="SemiBold"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid Background="#061A31">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="34"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <!-- Custom dark title bar matching the application theme -->
+        <Border Grid.Row="0" Background="#061A31" BorderBrush="#087AC1" BorderThickness="0,0,0,1">
+            <Grid>
+                <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="46"/><ColumnDefinition Width="46"/><ColumnDefinition Width="46"/></Grid.ColumnDefinitions>
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="12,0,0,0"
+                            shell:WindowChrome.IsHitTestVisibleInChrome="True">
+                    <Border Width="20" Height="20" CornerRadius="6" Background="#087FC8" BorderBrush="#42C7FF" BorderThickness="1" Margin="0,0,9,0">
+                        <TextBlock Text="O2" FontSize="10" FontWeight="Bold" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <TextBlock Text="O2 iPhone Extractor v7.4" FontSize="13" FontWeight="SemiBold" Foreground="#F2F7FF" VerticalAlignment="Center"/>
+                </StackPanel>
+                <Button Grid.Column="1" Content="—" Click="MinimizeWindow_Click"
+                        shell:WindowChrome.IsHitTestVisibleInChrome="True"
+                        Background="Transparent" BorderThickness="0" Padding="0" FontSize="15"
+                        Foreground="#DCEEFF" Height="34" Width="46" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
+                <Button Grid.Column="2" Content="□" Click="MaximizeWindow_Click"
+                        shell:WindowChrome.IsHitTestVisibleInChrome="True"
+                        Background="Transparent" BorderThickness="0" Padding="0" FontSize="14"
+                        Foreground="#DCEEFF" Height="34" Width="46" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
+                <Button Grid.Column="3" Content="×" Click="CloseWindow_Click"
+                        shell:WindowChrome.IsHitTestVisibleInChrome="True"
+                        Background="Transparent" BorderThickness="0" Padding="0" FontSize="19"
+                        Foreground="#DCEEFF" Height="34" Width="46" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
+            </Grid>
+        </Border>
+        <Grid Grid.Row="1" Background="{StaticResource AppBackground}" Margin="2">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="118"/>
+            <RowDefinition Height="72"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="82"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header artwork is cropped from the user's approved reference image. -->
+        <Border Grid.Row="0" BorderBrush="#087AC1" BorderThickness="1,1,1,2" ClipToBounds="True">
+            <Image Source="Assets/header-banner.png" Stretch="Fill"/>
+        </Border>
+
+        <!-- Connected device toolbar -->
+        <Border Grid.Row="1" Background="#061B31" BorderBrush="#176FAF" BorderThickness="1"
+                CornerRadius="0,0,10,10" Padding="10,6" Margin="10,0,10,10">
+            <Grid>
+                <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock Text="CONNECTED DEVICE" FontSize="11" FontWeight="SemiBold" Foreground="#C8E9FF" Margin="2,0,0,3"/>
+                    <ComboBox x:Name="DeviceCombo" MinWidth="260"/>
+                </StackPanel>
+                <Button Grid.Column="1" x:Name="RefreshButton" Content="⟳  Refresh devices" Click="RefreshButton_Click" Margin="7,14,6,0" MinWidth="142" Height="34"/>
+                <Button Grid.Column="2" x:Name="InfoButton" Content="ⓘ  Device info" Click="InfoButton_Click" Margin="0,14,6,0" MinWidth="122" Height="34"/>
+                
+            </Grid>
+        </Border>
+
+        <!-- Main content -->
+        <Grid Grid.Row="2" Margin="10,0,10,7">
+            <Grid.ColumnDefinitions><ColumnDefinition Width="0.39*" MinWidth="300"/><ColumnDefinition Width="0.61*" MinWidth="430"/></Grid.ColumnDefinitions>
+            <Border Background="{StaticResource PanelBrush}" BorderBrush="#176FAF" BorderThickness="1.4" CornerRadius="12" Padding="10" Margin="0,0,9,0">
+                <DockPanel LastChildFill="True">
+                    <StackPanel DockPanel.Dock="Top">
+                        <TextBlock Text="⚡  DIRECT DEVICE SCAN" FontSize="16" FontWeight="Bold"/>
+                        <TextBlock Text="Read accessible diagnostic log lines directly from the connected iPhone over USB. No backup is created." Foreground="#D1E9FA" TextWrapping="Wrap" FontSize="11" Margin="3,4,0,7"/>
+                    </StackPanel>
+                    <StackPanel DockPanel.Dock="Bottom">
+                        
+                        <Button x:Name="ScanButton" Content="⌕  Start Direct Scan" Click="ScanButton_Click" Height="36" Background="{StaticResource GreenButton}" BorderBrush="#18E78A" FontSize="13"/>
+                        <TextBlock Text="Capture window: 90 seconds · Select device above" Foreground="#C5E5FA" TextWrapping="Wrap" FontSize="11" Margin="4,7,0,0"/>
+                        <ProgressBar x:Name="Progress" Height="7" Margin="0,7,0,0" IsIndeterminate="False" Foreground="#12BDF6" Background="#153B5D"/>
+                    </StackPanel>
+                    <TextBox x:Name="LogBox" IsReadOnly="True" TextWrapping="Wrap" AcceptsReturn="True" VerticalScrollBarVisibility="Auto"
+                             Background="#041426" Foreground="#E3F2FF" BorderBrush="#438FC5" BorderThickness="1.2" Padding="7" FontSize="11" Margin="0,2,0,7"/>
+                </DockPanel>
+            </Border>
+
+            <Border Grid.Column="1" Background="{StaticResource PanelBrush}" BorderBrush="#176FAF" BorderThickness="1.4" CornerRadius="12" Padding="10" Margin="9,0,0,0">
+                <Grid>
+                    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                    <DockPanel Margin="0,0,0,7">
+                        <TextBlock Text="✉  EXTRACTED RESULTS" FontSize="16" FontWeight="Bold"/>
+                        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                            <CheckBox x:Name="RevealCheck" Content="Show values" IsChecked="False" Margin="0,0,18,0" FontSize="11"/>
+                            <Button Content="▣  Copy all" Click="CopyAll_Click" Height="32" MinWidth="100" Padding="8,4"/>
+                        </StackPanel>
+                    </DockPanel>
+                    <WrapPanel Grid.Row="1" Margin="0,0,0,6">
+                        <TextBlock Text="Email domains:" Foreground="#D1E9FA" VerticalAlignment="Center" FontSize="11" Margin="0,0,6,0"/>
+                        <CheckBox x:Name="GmailCheck" Content="Gmail" IsChecked="True"/>
+                        <CheckBox x:Name="HotmailCheck" Content="Hotmail" IsChecked="True"/>
+                        <CheckBox x:Name="OutlookCheck" Content="Outlook" IsChecked="True"/>
+                        <CheckBox x:Name="YahooCheck" Content="Yahoo" IsChecked="True"/>
+                        <CheckBox x:Name="IcloudCheck" Content="iCloud" IsChecked="True"/>
+                        <CheckBox x:Name="OtherCheck" Content="Other" IsChecked="False" IsEnabled="False"/>
+                    </WrapPanel>
+                    <TabControl Grid.Row="2">
+                        <TabItem Header="✉  Emails">
+                            <DataGrid x:Name="EmailGrid" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False">
+                                <DataGrid.Columns><DataGridTextColumn Header="Email address" Binding="{Binding Display}" Width="*"/><DataGridTextColumn Header="Occurrences" Binding="{Binding Occurrences}" Width="105"/></DataGrid.Columns>
+                            </DataGrid>
+                        </TabItem>
+                        <TabItem Header="☎  Phone numbers">
+                            <DataGrid x:Name="PhoneGrid" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False">
+                                <DataGrid.Columns><DataGridTextColumn Header="Phone number" Binding="{Binding Display}" Width="*"/><DataGridTextColumn Header="Occurrences" Binding="{Binding Occurrences}" Width="105"/></DataGrid.Columns>
+                            </DataGrid>
+                        </TabItem>
+                    </TabControl>
+                    <TextBlock x:Name="CountText" Grid.Row="3" Text="0 unique emails · 0 unique phone numbers" Foreground="#D1E9FA" Margin="0,7,0,0" FontSize="11"/>
+                </Grid>
+            </Border>
+        </Grid>
+
+        <!-- Social links and copyright footer -->
+        <Border Grid.Row="3" Background="#061B31" BorderBrush="#176FAF" BorderThickness="1.4" CornerRadius="12" Padding="8,5" Margin="8,0,8,6">
+            <Grid>
+                <Grid.ColumnDefinitions><ColumnDefinition Width="1*"/><ColumnDefinition Width="1*"/><ColumnDefinition Width="1*"/><ColumnDefinition Width="1.12*"/><ColumnDefinition Width="1.35*"/></Grid.ColumnDefinitions>
+                <Button Grid.Column="0" Click="Facebook_Click" Margin="3,4" Background="#0757A5" BorderBrush="#168EFF" Padding="8,7">
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center"><Border Width="32" Height="32" CornerRadius="24" Background="#168BFF" Margin="0,0,7,0"><TextBlock Text="f" FontSize="27" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border><StackPanel VerticalAlignment="Center"><TextBlock Text="Facebook" FontSize="13" FontWeight="Bold"/><TextBlock Text="Follow us" FontSize="10" Foreground="#C8E8FF"/></StackPanel></StackPanel>
+                </Button>
+                <Button Grid.Column="1" Click="Telegram_Click" Margin="3,4" Background="#087FAF" BorderBrush="#27C3F4" Padding="8,7">
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center"><Border Width="32" Height="32" CornerRadius="24" Background="#24A9E8" Margin="0,0,7,0"><TextBlock Text="➤" FontSize="22" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border><StackPanel VerticalAlignment="Center"><TextBlock Text="Telegram" FontSize="13" FontWeight="Bold"/><TextBlock Text="Join our channel" FontSize="10" Foreground="#C8E8FF"/></StackPanel></StackPanel>
+                </Button>
+                <Button Grid.Column="2" Click="WhatsApp_Click" Margin="3,4" Background="#078B50" BorderBrush="#20E98A" Padding="8,7">
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center"><Border Width="32" Height="32" CornerRadius="24" Background="#16C96B" Margin="0,0,7,0"><TextBlock Text="☎" FontSize="21" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border><StackPanel VerticalAlignment="Center"><TextBlock Text="WhatsApp" FontSize="13" FontWeight="Bold"/><TextBlock Text="Contact us" FontSize="10" Foreground="#D2FFE7"/></StackPanel></StackPanel>
+                </Button>
+                <Button Grid.Column="3" Click="Website_Click" Margin="3,4" Background="#35318C" BorderBrush="#928BFF" Padding="8,7">
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center"><Border Width="32" Height="32" CornerRadius="24" Background="#514BC1" Margin="0,0,7,0"><TextBlock Text="◎" FontSize="24" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border><StackPanel VerticalAlignment="Center"><TextBlock Text="Visit Website" FontSize="13" FontWeight="Bold"/><TextBlock Text="spider-unlocker.com" FontSize="10" Foreground="#E0DEFF"/></StackPanel></StackPanel>
+                </Button>
+                <StackPanel Grid.Column="4" VerticalAlignment="Center" HorizontalAlignment="Center" Margin="8,0,0,0">
+                    <TextBlock Text="© 2026 All Rights Reserved" FontSize="11" Foreground="#D4E8F8" HorizontalAlignment="Center"/>
+                    <TextBlock Text="by spider-unlocker.com" FontSize="14" FontWeight="Bold" FontStyle="Italic" HorizontalAlignment="Center" Margin="0,5,0,0"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+        </Grid>
+    </Grid>
+</Window>

@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>O2 iPhone Extractor</AssemblyName>
+    <ApplicationIcon>Assets\app.ico</ApplicationIcon>
+    <RootNamespace>O2_iPhone_Extractor</RootNamespace>
+    <Version>7.4.0</Version>
+    <Product>O2 iPhone Extractor</Product>
+    <Copyright>Copyright © 2026 spider-unlocker.com. All Rights Reserved.</Copyright>
+    <Authors>spider-unlocker.com</Authors>
+  </PropertyGroup>
+  <ItemGroup>
+    <Resource Include="Assets\header-banner.png" />
+    <Resource Include="Assets\app.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="tools\**\*">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+</Project>
